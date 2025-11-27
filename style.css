@@ -1,0 +1,520 @@
+/* page background color */
+body {
+    background-color: #ffffb3;
+    font-family: "Times New Roman", Times, serif;
+    margin: 0;
+    /* leave space for the fixed sidebar and center page content */
+    padding-left: 180px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Center the top-level heading and paragraph horizontally */
+body > h1, body > p {
+    text-align: center;
+    margin: 0.25em 0;
+    color: #6e0d25;
+}
+
+/* Slightly larger h1 for the landing style (adjustable) */
+body > h1 {
+    font-size: 3.2rem;
+    line-height: 1.1;
+}
+
+body > p {
+    font-size: 1.25rem;
+}
+
+/* Floating sidebar  */
+.sidebar {
+    position: fixed;
+    height: 90%;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #6e0d25;
+    padding: 20px 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    
+}
+
+/* Navbar button  */
+.nav-button {
+    color: #ffffb3;
+    text-decoration: none;
+    padding: 12px 20px;
+    margin: 8px 0;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    display: flex;               /* allow centering and flex growth */
+    align-items: center;         /* vertical center within each item */
+    justify-content: center;     /* horizontal center */
+    flex: 1;                     /* make each nav item expand equally */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Hover effect for buttons innav bar */
+.nav-button:hover {
+    background-color: #774e24;
+}
+
+/* Selected button  */
+.nav-button.selected {
+    background-color: #dcab6b;
+}
+
+/* Content area  */
+.content {
+    margin-left: 180px;
+    padding: 20px;
+}
+
+/* Table styling */
+#attendancetable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    border-color: #5a0a1e;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Table header  */
+#attendancetable th {
+    background-color: #6a381f;
+    color: #ffffb3;
+    padding: 12px;
+    text-align: center;
+    border: 1.5px solid #5a0a1e;
+}
+
+/* Table cells */
+#attendancetable td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #5a0a1e;
+}
+
+/* Page title */
+h1 {
+    color: #6e0d25;
+    margin-bottom: 20px;
+}
+
+/* Add Student / Add Report form styling to match provided design */
+#addStudentForm {
+    max-width: 920px;
+    width: calc(100% - 80px);
+    background-color: white;
+    padding: 36px 42px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    border: 3px solid #6e0d25;
+    margin: 0 auto 24px auto;
+}
+
+/* Form group spacing */
+.form-group {
+    margin-bottom: 28px;
+}
+
+/* Form labels - Not bold, correct color */
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #6e0d25;
+    font-weight: normal;
+    font-size: 18px;
+}
+
+/* Form inputs - Rounded with correct colors */
+.form-input {
+    width: 100%;
+    padding: 14px 20px;
+    border: 3px solid #774e24;
+    border-radius: 18px;
+    background-color: #fffbe8;
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    height: 52px;
+}
+
+/* Submit button - Small and rounded */
+.submit-btn {
+    background-color: #6e0d25;
+    color: #ffffb3;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.08s;
+    display: inline-block;
+    margin: 12px 0 0 6px;
+}
+
+/* Button hover effect */
+.submit-btn:hover {
+    background-color: #774e24;
+}
+
+/* Error message styling */
+.error {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+/* Success message styling */
+.success {
+    color: #388e3c;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+    min-height: 20px;
+}
+.report-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* Report card styling to match the Add Student form look */
+.report-card {
+    max-width: 900px;
+    background-color: white;
+    padding: 30px 36px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    border: 2px solid #6e0d25;
+    margin-bottom: 24px;
+}
+.report-card .report-title {
+    color: #6e0d25;
+    font-size: 2.6rem;
+    margin: 0 0 18px 0;
+}
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+    align-items: start;
+    margin-bottom: 18px;
+}
+.report-field {
+    display: flex;
+    flex-direction: column;
+}
+.report-field label {
+    color: #6e0d25;
+    margin-bottom: 8px;
+}
+.report-value {
+    background-color: #FFFFF0;
+    border: 2px solid #774e24;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 18px;
+    color: #6e0d25;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+.report-chart-wrap {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Report button styling */
+.report-btn {
+    background-color: #dcab6b;
+    color: #6e0d25;
+    border: 2px solid #dcab6b;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+/* Report button hover effect */
+.report-btn:hover {
+    background-color: #c99a5a;
+    border-color: #c99a5a;
+}
+
+/* Professor / Sessions page styles (scoped) */
+.prof-page {
+    width: calc(100% - 200px); /* leave room for sidebar */
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+.page-title {
+    color: #6e0d25;
+    font-size: 3.2rem;
+    margin: 10px 0 24px 0;
+}
+.course-card {
+    background: #fff;
+    border: 2px solid #6e0d25;
+    border-radius: 16px;
+    padding: 26px 32px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.course-title {
+    color: #6e0d25;
+    font-size: 2rem;
+    margin: 0 0 6px 0;
+}
+.course-code {
+    color: #6e0d25;
+    opacity: 0.85;
+    margin: 0 0 18px 0;
+}
+.sessions-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Times New Roman", Times, serif;
+}
+.sessions-table thead th {
+    text-align: left;
+    padding: 18px 8px;
+    border-bottom: 2px solid #6e0d25;
+    color: #6e0d25;
+    font-weight: 700;
+}
+.sessions-table tbody td {
+    padding: 18px 8px;
+    border-bottom: 1px solid #e6c9b3;
+    color: #6e0d25;
+}
+.sessions-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@media (max-width: 800px) {
+    .prof-page { width: calc(100% - 40px); margin: 20px; }
+    .page-title { font-size: 2.2rem; }
+    .course-title { font-size: 1.4rem; }
+}
+
+/* page background color */
+body {
+    background-color: #ffffb3;
+    font-family: "Times New Roman", Times, serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Content area - centered for login */
+.content {
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Page title */
+h1 {
+    color: #6e0d25;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Form styling - Rounded */
+#loginForm {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Form group spacing */
+.form-group {
+    margin-bottom: 25px;
+}
+
+/* Form labels - Not bold, correct color */
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #6e0d25;
+    font-weight: normal;
+}
+
+/* Form inputs - Rounded with correct colors */
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #774e24;
+    border-radius: 12px;
+    background-color: #FFFFF0;
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+}
+
+/* Submit button - Small and rounded */
+.submit-btn {
+    background-color: #6e0d25;
+    color: #ffffb3;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Button hover effect */
+.submit-btn:hover {
+    background-color: #774e24;
+}
+
+/* Error message styling */
+.error {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+/* Success message styling */
+.success {
+    color: #388e3c;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+    min-height: 20px;
+}
+
+/* Course section styling */
+.course-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+/* Course title */
+.course-section h2 {
+    color: #6e0d25;
+    margin-bottom: 10px;
+}
+
+/* Course code */
+.course-code {
+    color: #774e24;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+/* Sessions table styling */
+.sessions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Table headers */
+.sessions-table th {
+    background-color: #6a381f;
+    color: #ffffb3;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #5a0a1e;
+}
+
+/* Table cells */
+.sessions-table td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+}
+
+/* Alternate row coloring */
+.sessions-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* PHP result pages styling */
+.error-message {
+    background-color: #ffebee;
+    border: 1px solid #f44336;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.success-message {
+    background-color: #e8f5e8;
+    border: 1px solid #4caf50;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.info-message {
+    background-color: #e3f2fd;
+    border: 1px solid #2196f3;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    display: inline-block;
+    background-color: #6e0d25;
+    color: #ffffb3;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.back-btn:hover {
+    background-color: #774e24;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.attendance-table th,
+.attendance-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.attendance-table th {
+    background-color: #6a381f;
+    color: #ffffb3;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating sidebar navigation -->
+    <nav class="sidebar">
+        <a href="home.html" class="nav-button">Home</a>
+        <a href="attendancelist.html" class="nav-button">Attendance List</a>
+        <a href="reports.html" class="nav-button">Reports</a>
+        <a href="logout.html" class="nav-button">Logout</a>
+    </nav>
+
+    <!-- Main content area -->
+    <div class="content">
+        <h1>Attendance Table</h1>
+        
+        <!-- Attendance table -->
+        <table id="attendancetable">
+            <tr>
+                <th rowspan="2">Last Name</th>
+                <th rowspan="2">First Name</th>
+                <th colspan="2">S1</th>
+                <th colspan="2">S2</th>
+                <th colspan="2">S3</th>
+                <th colspan="2">S4</th>
+                <th colspan="2">S5</th>
+                <th colspan="2">S6</th>
+                <th rowspan="2">Absences</th>
+                <th rowspan="2">Participation</th>
+                <th rowspan="2">Commentary</th>
+            </tr>
+            <tr>
+                <th>P</th>
+                <th>Pa</th>
+                <th>P</th>
+                <th>Pa</th>
+                <th>P</th>
+                <th>Pa</th>
+                <th>P</th>
+                <th>Pa</th>
+                <th>P</th>
+                <th>Pa</th>
+                <th>P</th>
+                <th>Pa</th>
+            </tr>
+            <tr>
+                <td>Ahmed</td>
+                <td>Sara</td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Yacine</td>
+                <td>Ali</td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Houcine</td>
+                <td>Rania</td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td><input type="checkbox"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+        
+    </div>
+       <div class="content">
+        <h1>Add Student</h1>
+        
+        <!-- Add Student Form -->
+        <form id="addStudentForm">
+            <div class="form-group">
+                <label for="studentid" class="form-label">Student ID</label>
+                <input type="text" id="studentid" name="studentid" class="form-input">
+                <div class="error" id="studentid-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="lname" class="form-label">Last Name</label>
+                <input type="text" id="lname" name="lname" class="form-input">
+                <div class="error" id="lname-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="fname" class="form-label">First Name</label>
+                <input type="text" id="fname" name="fname" class="form-input">
+                <div class="error" id="fname-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="text" id="email" name="email" class="form-input">
+                <div class="error" id="email-error"></div>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+            <div id="addstudent-success" class="success"></div>
+        </form>
+    </div>
+     <div class="content">
+        <h1>Report</h1>
+        
+        <!-- Report buttons section -->
+        <div class="report-buttons">
+            <button class="report-btn">Show Report</button>
+            <button class="report-btn">Excellent Students</button>
+            <button class="report-btn">Reset Colors</button>
+        </div>
+        
+        <!-- Report content will go here later -->
+        <div id="report-content">
+            <!-- Report data will be displayed here -->
+        </div>
+    </div>
+
+</body>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</html>
