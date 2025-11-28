@@ -13,6 +13,46 @@
         <a href="attendancelist.html" class="nav-button">Attendance List</a>
         <a href="reports.html" class="nav-button">Reports</a>
         <a href="logout.html" class="nav-button">Logout</a>
+        <a href="Database.html" class="nav-button">Database</a>
     </nav>
 
+    
+        
+    </div>
+       <div class="content">
+        <h1>Report</h1>
+        
+        <!-- Add Student Form -->
+        <form id="addStudentForm">
+            <div class="form-group">
+                <label for="studentid" class="form-label">Student ID</label>
+                <input type="text" id="studentid" name="studentid" class="form-input">
+                <div class="error" id="studentid-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="lname" class="form-label">Last Name</label>
+                <input type="text" id="lname" name="lname" class="form-input">
+                <div class="error" id="lname-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="fname" class="form-label">First Name</label>
+                <input type="text" id="fname" name="fname" class="form-input">
+                <div class="error" id="fname-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="report" class="form-label">Report</label>
+                <input type="text" id="report" name="report" class="form-input">
+                <div class="error" id="report-error"></div>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+            <div id="addstudent-success" class="success"></div>
+        </form>
+    </div>
+     <div class="content">
+        
+        
+
 </body>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</html>
